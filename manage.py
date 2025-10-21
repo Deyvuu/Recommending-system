@@ -6,7 +6,10 @@ import sys
 
 def main():
     """Run administrative tasks."""
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'tourrecsite.tourrecsite.settings')
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'tourrecsite.settings')
+
+
+
 
 
     sys.path.append(os.path.dirname(os.path.abspath(__file__)))
