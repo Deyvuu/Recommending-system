@@ -1,0 +1,36 @@
+
+{% load custom_filters %}
+{% extends 'main/base.html' %}
+{% load static %}
+
+<div class="container mt-5">
+    <h2>Recommended Places</h2>
+    {% if places %}
+        <div class="row">
+            {% for place in places %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="{{ place.image.url }}" class="card-img-top" alt="{{ place.name }}">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ place.name }}</h5>
+                            <p class="card-text">{{ place.description|truncatechars:100 }}</p>
+                            {% if place.category %}
+                                <span class="badge bg-primary">{{ place.category.name }}</span>
+                            {% endif %}
+                            <span class="badge bg-success">
+                                {% if place|instance_of:"main.models.Attraction" %}
+                                    Attraction
+                                {% else %}
+                                    Business
+                                {% endif %}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No recommended places found. Please select preferences.</p>
+    {% endif %}
+</div>
+{% endblock %}

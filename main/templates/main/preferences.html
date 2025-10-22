@@ -1,0 +1,26 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Select Your Preferences</h2>
+    <form method="POST" action="{% url 'save_preferences' %}">
+        {% csrf_token %}
+        <div class="row">
+            {% for preference in preferences %}
+                <div class="col-md-3 mb-3">
+                    <div class="card h-100 text-center p-3">
+                        <input class="form-check-input mt-2" type="checkbox" name="preferences" value="{{ preference.name }}" id="pref{{ forloop.counter }}">
+                        <label class="form-check-label mt-2 d-block" for="pref{{ forloop.counter }}">
+                            {{ preference.name }}
+                        </label>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No preferences available.</p>
+            {% endfor %}
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">Get Recommendations</button>
+    </form>
+</div>
+{% endblock %}

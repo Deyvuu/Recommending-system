@@ -1,0 +1,41 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">Explore Places</h1>
+    <div class="row">
+        {% for place in places %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    {% if place.image %}
+                        <img src="{{ place.image.url }}" class="card-img-top" alt="{{ place.name }}" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                        <img src="{% static 'main/default.jpg' %}" class="card-img-top" alt="No Image" style="height: 200px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ place.name }}</h5>
+                        <p class="card-text">{{ place.description|truncatechars:100 }}</p>
+                        {% if place.category %}
+                            <span class="badge bg-primary">{{ place.category.name }}</span>
+                        {% endif %}
+                        <span class="badge bg-success">
+                            {% if place|instance_of:"main.models.Attraction" %}
+                                Attraction
+                            {% else %}
+                                Business
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="card-footer text-end">
+                        <a href="#" class="btn btn-sm btn-outline-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>No places available.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
